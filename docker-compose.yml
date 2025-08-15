@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  api:
+    build: .
+    ports: ["5200:5200"]
+    env_file: ./.env
+    depends_on: [db]
+    # if you want to have hot-reload on dev
+    # volumes:
+    #   - .:/app
+    #   - /app/node_modules
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-construction_db}
+    ports: ["5435:5432"]
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  db-data:
